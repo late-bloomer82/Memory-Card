@@ -1,4 +1,6 @@
-function Header({ score, bestScore }) {
+import type { HeaderProps } from "./types";
+
+function Header({ score, bestScore }: HeaderProps) {
   return (
     <header id="header">
       <div className="header-top">

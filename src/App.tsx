@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import Header from "./header";
 import Gameboard from "./gameboard";
+import type { Pokemon, PokeData } from "./types";
 
 const pokemons = [
   { id: 1, name: "pikachu", wasClicked: false },
@@ -24,18 +25,18 @@ function App() {
   const [pokemonData, setPokemonData] = useState(pokemons);
   const [loading, setLoading] = useState(true);
 
-  const resetClickedProperty = (pokemonData) =>
+  const resetClickedProperty = (pokemonData: Pokemon[]) =>
     pokemonData.map((pokemon) => ({ ...pokemon, wasClicked: false }));
 
-  const shuffleCards = (pokemonData) =>
+  const shuffleCards = (pokemonData: Pokemon[]) =>
     [...pokemonData].sort(() => Math.random() - 0.5);
 
-  const fetchPokemonData = async (pokemonName) => {
+  const fetchPokemonData = async (pokemonName : string) => {
     try {
       const response = await fetch(
         `https://pokeapi.co/api/v2/pokemon/${pokemonName}`
       );
-      const data = await response.json();
+      const data: PokeData = await response.json();
       const images = {
         sprite: data.sprites.front_default,
         officialArtwork: data.sprites.other["official-artwork"].front_default,
@@ -73,7 +74,6 @@ function App() {
           pokemonData={pokemonData}
           setPokemonData={setPokemonData}
           score={score}
-          bestScore={bestScore}
           setBestScore={setBestScore}
           setScore={setScore}
           shuffleCards={shuffleCards}
