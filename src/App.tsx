@@ -4,7 +4,7 @@ import Header from "./header";
 import Gameboard from "./gameboard";
 import type { Pokemon, PokeData } from "./types";
 
-const pokemons = [
+const pokemons: Pokemon[] = [
   { id: 1, name: "pikachu", wasClicked: false },
   { id: 2, name: "charizard", wasClicked: false },
   { id: 3, name: "mewtwo", wasClicked: false },
