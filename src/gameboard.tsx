@@ -1,16 +1,18 @@
 import Card from "./card";
+import type { Pokemon } from "./types";
+import pokeball from "./assets/pokeball.svg";
+import type { GameboardProps } from "./types";
 
 function Gameboard({
   pokemonData,
   setPokemonData,
   score,
-  bestScore,
   setScore,
   setBestScore,
   shuffleCards,
   resetClickedProperty,
-}) {
-  const updateClickedProperty = (clickedPokemon) => {
+}: GameboardProps) {
+  const updateClickedProperty = (clickedPokemon: Pokemon) => {
     setPokemonData((prevData) =>
       prevData.map((pokemon) =>
         pokemon.id === clickedPokemon.id
@@ -30,10 +32,10 @@ function Gameboard({
     return false;
   };
 
-  function capitalizeFirstLetter(name) {
+  function capitalizeFirstLetter(name: string) {
     return name.charAt(0).toUpperCase() + name.slice(1);
   }
-  const handleClick = (pokemon) => {
+  const handleClick = (pokemon: Pokemon) => {
     //Shuffle card order on each turn
     setPokemonData((previousPokemonData) => {
       const updatedData = shuffleCards(previousPokemonData);
@@ -77,7 +79,7 @@ function Gameboard({
         <Card
           key={pokemon.id}
           name={capitalizeFirstLetter(pokemon.name)}
-          image={pokemon.images.officialArtwork}
+          image={pokemon.images?.officialArtwork ?? pokeball}
           onClick={() => {
             handleClick(pokemon);
           }}
